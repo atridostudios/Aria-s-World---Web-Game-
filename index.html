@@ -1,0 +1,748 @@
+<!doctype html>
+<!-- Copyright (c) 2026 Atrido Studios FZ-LLC. All rights reserved. https://www.atridostudios.com/copyright/ -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Aria's World" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#ebced5" />
+    <meta name="description" content="Aria's World — a coloring game for kids." />
+    <title>Aria's World</title>
+    <link rel="icon" type="image/png" href="./assets/favicon-B92D7X56.png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon-CK3wYNVi.png" />
+    <script type="module" crossorigin src="./assets/aria-CRDuGDPe.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/aria-ZH11phqr.css">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="canonical" href="https://atridostudios.github.io/Aria-s-World---Web-Game-/">
+  </head>
+  <body>
+    <section id="start" class="screen start">
+      <div id="home-back" class="place" aria-hidden="true"></div>
+      <canvas id="home-dolls" class="home-dolls" aria-hidden="true"></canvas>
+      <div id="home-front" class="place home-front" aria-hidden="true"></div>
+      <div class="start-content home-content">
+        <div id="home-logo" class="home-logo">
+          <img id="start-logo" class="logo" alt="Aria's World" draggable="false" />
+          <img id="start-byline" class="byline" alt="by mommy &amp; daddy" draggable="false" />
+        </div>
+        <!-- One game at a time (home/games.ts): a new card needs only its place here. -->
+        <div id="home-games" class="games" role="group" aria-label="Choose a game">
+          <button class="icon games-arrow prev" type="button" aria-label="The game before">
+            <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg>
+          </button>
+          <div class="games-row">
+            <div class="game">
+              <span class="game-name" data-mode="color">Coloring</span>
+              <button id="play" class="mode-card" type="button" data-mode="color" aria-label="Color a picture">
+                <img id="mode-color-img" alt="" draggable="false" />
+              </button>
+            </div>
+            <div class="game">
+              <span class="game-name" data-mode="sketch">Drawing</span>
+              <button id="play-sketch" class="mode-card" type="button" data-mode="sketch" aria-label="Draw on a blank page">
+                <img id="mode-sketch-img" alt="" draggable="false" />
+              </button>
+            </div>
+            <div class="game">
+              <span class="game-name" data-mode="trace">Tracing</span>
+              <button id="play-trace" class="mode-card" type="button" data-mode="trace" aria-label="Trace letters and numbers">
+                <img id="mode-trace-img" alt="" draggable="false" />
+              </button>
+            </div>
+            <div class="game">
+              <span class="game-name" data-mode="match">Matching</span>
+              <button id="play-match" class="mode-card" type="button" data-mode="match" aria-label="Match the shapes">
+                <img id="mode-match-img" alt="" draggable="false" />
+              </button>
+            </div>
+            <div class="game">
+              <span class="game-name" data-mode="dress">Dress Up</span>
+              <button id="play-dress" class="mode-card" type="button" data-mode="dress" aria-label="Dress up">
+                <img id="mode-dress-img" alt="" draggable="false" />
+              </button>
+            </div>
+            <div class="game">
+              <span class="game-name" data-mode="tug">Tug of War</span>
+              <button id="play-tug" class="mode-card" type="button" data-mode="tug" aria-label="Tug of war for two">
+                <img id="mode-tug-img" alt="" draggable="false" />
+              </button>
+            </div>
+            <div class="game">
+              <span class="game-name" data-mode="memory">Memory</span>
+              <button id="play-memory" class="mode-card" type="button" data-mode="memory" aria-label="Memory: find the pairs">
+                <img id="mode-memory-img" alt="" draggable="false" />
+              </button>
+            </div>
+            <div class="game">
+              <span class="game-name" data-mode="learn">Learning</span>
+              <button id="play-learn" class="mode-card" type="button" data-mode="learn" aria-label="Learning games">
+                <img id="mode-learn-img" alt="" draggable="false" />
+              </button>
+            </div>
+          </div>
+          <button class="icon games-arrow next" type="button" aria-label="The next game">
+            <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg>
+          </button>
+          <div class="games-dots" aria-hidden="true"></div>
+        </div>
+        <p id="start-status" class="status" role="status"></p>
+      </div>
+      <p class="about">© Atrido Studios · Free, non-commercial learning game</p>
+      <button id="install-open" class="icon install-open" type="button" aria-label="Play full screen: add to Home Screen" hidden>
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M12 8v8M8 12h8" /></svg>
+      </button>
+    </section>
+
+    <section id="color" class="screen color" hidden>
+      <div id="color-place" class="place" aria-hidden="true"></div>
+      <header class="bar color-bar">
+        <button id="home" class="icon" type="button" aria-label="Home">
+          <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5" /></svg>
+        </button>
+        <button id="book-open" class="icon book-open" type="button" aria-label="Picture book: choose a picture" aria-haspopup="dialog"></button>
+        <nav id="pages" class="pages" aria-label="Pictures"></nav>
+        <div id="zoom" class="zoom" role="group" aria-label="Closer or farther">
+          <button id="zoom-out" class="icon" type="button" aria-label="Farther away" disabled>
+            <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5M7.5 10.5h6" /></svg>
+          </button>
+          <button id="zoom-all" class="icon" type="button" aria-label="See the whole picture" disabled>
+            <svg viewBox="0 0 24 24"><path d="M3 8V4.5A1.5 1.5 0 0 1 4.5 3H8M16 3h3.5A1.5 1.5 0 0 1 21 4.5V8M21 16v3.5a1.5 1.5 0 0 1-1.5 1.5H16M8 21H4.5A1.5 1.5 0 0 1 3 19.5V16" /><rect x="7.5" y="7.5" width="9" height="9" rx="1.5" /></svg>
+          </button>
+          <button id="zoom-in" class="icon" type="button" aria-label="Closer">
+            <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6" /></svg>
+          </button>
+        </div>
+        <div class="actions">
+          <button id="undo" class="icon" type="button" aria-label="Undo" disabled>
+            <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
+          </button>
+          <button id="redo" class="icon" type="button" aria-label="Redo" disabled>
+            <svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3" /></svg>
+          </button>
+          <button id="clear" class="icon" type="button" aria-label="Clear picture">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3" /></svg>
+          </button>
+          <button id="gallery-open" class="icon" type="button" aria-label="My pictures">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="m21 16-5-5-9 9" /></svg>
+          </button>
+          <button id="finish" class="icon go" type="button" aria-label="Save picture">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14" /></svg>
+          </button>
+          <button id="music" class="icon" type="button" aria-label="Music" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <div id="board" class="board">
+          <div id="sheet" class="sheet" aria-hidden="true"><i class="tape"></i><i class="tape"></i><i class="tape"></i><i class="tape"></i><i class="clip"></i></div>
+          <div class="paper">
+            <canvas id="canvas" aria-label="Coloring page"></canvas>
+          </div>
+        </div>
+        <aside class="tools" aria-label="Crayons">
+          <div class="tool-toggle" role="group" aria-label="Tool">
+            <button id="tool-fill" class="tool" type="button" aria-label="Fill: tap an area to color it"></button>
+            <button id="tool-crayon" class="tool" type="button" aria-label="Crayon: draw with your finger"></button>
+            <button id="tool-sticker" class="tool" type="button" aria-label="Stickers: pick one, then tap the picture"></button>
+            <button id="eraser" class="tool eraser" type="button" aria-label="Eraser"><img id="eraser-img" alt="" hidden /></button>
+          </div>
+          <div id="sizes" class="sizes" role="group" aria-label="Brush size"></div>
+          <div id="brushes" class="brushes" role="group" aria-label="Brushes"></div>
+          <div id="stickers" class="album" role="group" aria-label="Stickers"></div>
+          <div class="crayon-box">
+            <div id="crayons" class="crayons"></div>
+            <div class="drawer">
+              <button id="wheel-open" class="wheel-open" type="button" aria-label="Magic pen: pick any color"></button>
+              <div class="more-colors" role="group" aria-label="Colors you picked"></div>
+            </div>
+          </div>
+          <div class="more-colors loose" role="group" aria-label="Colors you picked"></div>
+        </aside>
+      </main>
+      <p id="renderer-badge" class="badge" hidden></p>
+      <div id="wheel" class="wheel-pop" role="dialog" aria-label="Pick any color" hidden>
+        <div class="wheel-card">
+          <div id="wheel-disc" class="wheel-disc"><span id="wheel-knob" class="wheel-knob"></span></div>
+          <div id="wheel-shades" class="wheel-shades" role="group" aria-label="Lighter and darker"></div>
+          <div class="more-colors" role="group" aria-label="Colors you picked"></div>
+          <button id="wheel-done" class="wheel-done" type="button" aria-label="Done">
+            <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+          </button>
+        </div>
+      </div>
+      <div id="book" class="book" role="dialog" aria-label="Picture book" hidden>
+        <div class="book-cover">
+          <div class="book-top">
+            <div id="book-tabs" class="book-tabs" role="tablist" aria-label="Kinds of pictures"></div>
+            <button id="book-close" class="icon" type="button" aria-label="Close the book">
+              <svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg>
+            </button>
+          </div>
+          <div id="book-pages" class="book-pages" role="tabpanel" aria-label="Pictures"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dress" class="screen dress" hidden>
+      <header class="bar">
+        <button id="dress-home" class="icon" type="button" aria-label="Home">
+          <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5" /></svg>
+        </button>
+        <div id="dress-dolls" class="dress-dolls" role="group" aria-label="Choose a doll"></div>
+        <div class="actions">
+          <button id="dress-undo" class="icon" type="button" aria-label="Undo" disabled>
+            <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
+          </button>
+          <button id="dress-reset" class="icon" type="button" aria-label="Start over">
+            <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5" /></svg>
+          </button>
+          <button id="dress-save" class="icon dress-save" type="button" aria-label="Save her as a friend for games">
+            <svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" /><path d="M12 10.5v5M9.5 13h5" /></svg>
+          </button>
+        </div>
+      </header>
+      <main class="dress-stage">
+        <div id="dress-doll" class="dress-doll-stage" role="group" aria-label="Your doll">
+          <div id="dress-scene" class="dress-scene" aria-hidden="true"></div>
+          <div id="dress-shadow" class="dress-shadow" aria-hidden="true"></div>
+          <svg id="dress-still" class="dress-still" viewBox="0 0 200 320" aria-hidden="true"></svg>
+          <canvas id="dress-canvas" class="dress-canvas" aria-hidden="true"></canvas>
+          <div class="dress-lights" aria-hidden="true">
+            <i class="beam" style="left: 20%; --a: -20deg; --b: 26deg"></i>
+            <i class="beam" style="left: 50%; --a: 16deg; --b: -16deg"></i>
+            <i class="beam" style="left: 80%; --a: 20deg; --b: -26deg"></i>
+          </div>
+          <div class="dress-curtain left" aria-hidden="true"></div>
+          <div class="dress-curtain right" aria-hidden="true"></div>
+          <button id="dress-shuffle" class="round dress-big" type="button" aria-label="Surprise outfit">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 41 27 22" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M31 5l3.4 8.2 8.8.7-6.7 5.7 2.1 8.6L31 23.6l-7.6 4.6 2.1-8.6-6.7-5.7 8.8-.7z" fill="#ffe27a" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 8l1.6 4.4L16 14l-4.4 1.6L10 20l-1.6-4.4L4 14l4.4-1.6zM40 32l1.3 3.7L45 37l-3.7 1.3L40 42l-1.3-3.7L35 37l3.7-1.3z" fill="#fff"/></svg>
+          </button>
+          <button id="dress-show" class="round dress-big" type="button" aria-label="Show time: she sings and dances">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 25 7 40a3.4 3.4 0 0 0 5 5L27 32z" fill="#5b2f45"/><path d="M18 20 32 34l-4 3L15 24z" fill="#ef5b7f" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="19" r="13" fill="#fff"/><path d="M20 12 37 29M25 8 41 24M19 20 30 31M38 10 22 26M42 16 28 30M31 6 18 19" stroke="#d9a3b8" stroke-width="2"/><circle cx="30" cy="19" r="13" fill="none" stroke="#5b2f45" stroke-width="3"/></svg>
+          </button>
+          <button id="dress-show-end" class="round dress-big" type="button" aria-label="Back to the wardrobe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5V5a2 2 0 1 1 2 2c-1.4 0-2 .8-2 2v.6M12 9.6 3.4 16c-1 .8-.5 2 .8 2h15.6c1.3 0 1.8-1.2.8-2z" /></svg>
+          </button>
+        </div>
+        <div class="dress-wardrobe">
+          <div id="dress-drawers" class="dress-drawers" role="group" aria-label="Drawers"></div>
+          <div id="dress-items" class="dress-items" role="group" aria-label="Clothes"></div>
+          <div id="dress-colors" class="dress-colors" role="group" aria-label="Colors and fabrics"></div>
+        </div>
+      </main>
+      <div id="dress-friends" class="wheel-pop" role="dialog" aria-label="Save her as a friend" hidden>
+        <div class="wheel-card friends-card">
+          <svg class="friends-title" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" /></svg>
+          <div id="dress-friend-slots" class="friend-slots" role="group" aria-label="Five friends"></div>
+          <div class="friends-buttons">
+            <button id="dress-friends-undo" class="icon" type="button" aria-label="Undo" hidden>
+              <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
+            </button>
+            <button id="dress-friends-close" class="wheel-done" type="button" aria-label="Close">
+              <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tug" class="screen tug" hidden>
+      <header class="bar">
+        <button id="tug-home" class="icon" type="button" aria-label="Home">
+          <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5" /></svg>
+        </button>
+        <div class="trace-cats tug-players" role="group" aria-label="Players">
+          <button id="tug-two" class="cat" type="button" aria-label="Two players">
+            <svg viewBox="0 0 48 24" aria-hidden="true"><circle cx="14" cy="7" r="4.5" /><path d="M6 21a8 8 0 0 1 16 0" /><circle cx="34" cy="7" r="4.5" /><path d="M26 21a8 8 0 0 1 16 0" /></svg>
+          </button>
+          <button id="tug-one" class="cat" type="button" aria-label="One player, against the computer">
+            <svg viewBox="0 0 48 24" aria-hidden="true"><circle cx="14" cy="7" r="4.5" /><path d="M6 21a8 8 0 0 1 16 0" /><rect x="27" y="3" width="14" height="10" rx="3" /><path d="M31 8h.01M37 8h.01M34 3V0M27 21v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4" /></svg>
+          </button>
+        </div>
+      </header>
+      <main id="tug-stage" class="tug-stage">
+        <div id="tug-scene" class="place tug-scene" aria-hidden="true"></div>
+        <div id="tug-shadow-left" class="tug-shadow left" aria-hidden="true"></div>
+        <div id="tug-shadow-right" class="tug-shadow right" aria-hidden="true"></div>
+        <div class="tug-track" aria-hidden="true">
+          <span class="tug-goal left"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="#ff6fae" stroke="#fff" stroke-width="2.6" /><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9Z" transform="translate(4 4) scale(.67)" fill="#fff" /></svg></span><span class="tug-goal right"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="#3f8cf0" stroke="#fff" stroke-width="2.6" /><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9Z" transform="translate(4 4) scale(.67)" fill="#fff" /></svg></span>
+          <span id="tug-puck" class="tug-puck"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9Z" fill="#ffd23d" stroke="#5b2f45" stroke-width="2" stroke-linejoin="round" /></svg></span>
+        </div>
+        <canvas id="tug-dolls" class="tug-dolls" aria-hidden="true"></canvas>
+        <div id="tug-still" class="tug-still" aria-hidden="true"></div>
+        <svg id="tug-front" class="tug-front" aria-hidden="true"></svg>
+        <div id="tug-pick" class="tug-pick">
+          <div class="tug-row left">
+            <button class="tug-more prev" type="button" tabindex="-1" aria-label="Earlier players"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+            <div id="tug-pick-left" class="tug-choices left" role="group" aria-label="Left player: choose who plays"></div>
+            <button class="tug-more next" type="button" tabindex="-1" aria-label="More players"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+          </div>
+          <div class="tug-row right">
+            <button class="tug-more prev" type="button" tabindex="-1" aria-label="Earlier players"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+            <div id="tug-pick-right" class="tug-choices right" role="group" aria-label="Right player: choose who plays"></div>
+            <button class="tug-more next" type="button" tabindex="-1" aria-label="More players"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+            <div class="tug-bot" aria-hidden="true"><svg viewBox="0 0 48 40"><path d="M24 9V3" stroke="#fff" stroke-width="4" stroke-linecap="round" /><rect x="6" y="9" width="36" height="27" rx="10" fill="#fff" /><circle cx="17" cy="21" r="3.6" fill="#2460b4" /><circle cx="31" cy="21" r="3.6" fill="#2460b4" /><path d="M18 28q6 4 12 0" fill="none" stroke="#2460b4" stroke-width="3" stroke-linecap="round" /></svg></div>
+          </div>
+        </div>
+        <div class="tug-start">
+          <button id="tug-go" class="tug-go" type="button" aria-label="Start">
+            <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" /></svg>
+          </button>
+        </div>
+        <div id="tug-count" class="tug-count" aria-live="assertive"></div>
+        <button id="tug-pull-left" class="tug-pull left" type="button" aria-label="Pull! (left player)" hidden>
+          <span class="glow"></span><span class="face"></span>
+          <span class="way"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></span>
+          <svg class="finger" viewBox="0 0 60 72" aria-hidden="true"><path d="M20 34V12a7 7 0 0 1 14 0v16l12 3q9 3 8 12l-2 14q-2 11-13 11H28q-8 0-12-7L6 45q-3-6 2-9 5-2 9 3Z" fill="#fff" stroke="#5b2f45" stroke-width="4" stroke-linejoin="round" /></svg>
+        </button>
+        <button id="tug-pull-right" class="tug-pull right" type="button" aria-label="Pull! (right player)" hidden>
+          <span class="glow"></span><span class="face"></span>
+          <span class="way"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+          <svg class="finger" viewBox="0 0 60 72" aria-hidden="true"><path d="M20 34V12a7 7 0 0 1 14 0v16l12 3q9 3 8 12l-2 14q-2 11-13 11H28q-8 0-12-7L6 45q-3-6 2-9 5-2 9 3Z" fill="#fff" stroke="#5b2f45" stroke-width="4" stroke-linejoin="round" /></svg>
+        </button>
+        <div id="tug-robot" class="tug-robot" aria-hidden="true" hidden></div>
+        <div id="tug-end" class="tug-end" hidden>
+          <button id="tug-again" class="tug-go" type="button" aria-label="Play again">
+            <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" /></svg>
+          </button>
+          <button id="tug-change" class="icon tug-change" type="button" aria-label="Choose other players">
+            <svg viewBox="0 0 48 24"><circle cx="14" cy="7" r="4.5" /><path d="M6 21a8 8 0 0 1 16 0" /><circle cx="34" cy="7" r="4.5" /><path d="M26 21a8 8 0 0 1 16 0" /></svg>
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <section id="memory" class="screen memory" hidden>
+      <div id="memory-place" class="place" aria-hidden="true"></div>
+      <header class="bar">
+        <button id="memory-home" class="icon" type="button" aria-label="Home">
+          <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5" /></svg>
+        </button>
+        <div id="memory-cats" class="trace-cats match-cats" role="group" aria-label="Which pictures"></div>
+        <div class="actions">
+          <span class="trace-stars" aria-label="Stars earned">
+            <svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8Z" /></svg>
+            <span id="memory-star-count">0</span>
+          </span>
+          <button id="memory-new" class="icon" type="button" aria-label="Deal new cards">
+            <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" /></svg>
+          </button>
+        </div>
+      </header>
+      <main class="memory-stage">
+        <div id="memory-board" class="memory-board" aria-label="Turn over two cards to find a pair"></div>
+      </main>
+    </section>
+
+    <section id="learn" class="screen start learn" hidden>
+      <div id="learn-back" class="place" aria-hidden="true"></div>
+      <div id="learn-front" class="place home-front" aria-hidden="true"></div>
+      <header class="bar learn-bar">
+        <button id="learn-home" class="icon" type="button" aria-label="Home">
+          <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5" /></svg>
+        </button>
+      </header>
+      <div class="start-content learn-content">
+        <img id="learn-title" class="learn-title" alt="Learning games" draggable="false" />
+        <div class="games" role="group" aria-label="Choose a learning game">
+          <button class="icon games-arrow prev" type="button" aria-label="The game before">
+            <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg>
+          </button>
+          <div class="games-row">
+            <div class="game">
+              <span class="game-name" data-mode="tidy">Tidy Up</span>
+              <button id="play-tidy" class="mode-card" type="button" data-mode="tidy" aria-label="Tidy up: sort the toys">
+                <img id="mode-tidy-img" alt="" draggable="false" />
+              </button>
+            </div>
+            <div class="game">
+              <span class="game-name" data-mode="count">Counting</span>
+              <button id="play-count" class="mode-card" type="button" data-mode="count" aria-label="Count, add and take away">
+                <img id="mode-count-img" alt="" draggable="false" />
+              </button>
+            </div>
+            <div class="game">
+              <span class="game-name" data-mode="beat">Band Beat</span>
+              <button id="play-beat" class="mode-card" type="button" data-mode="beat" aria-label="Band beat: what comes next?">
+                <img id="mode-beat-img" alt="" draggable="false" />
+              </button>
+            </div>
+            <div class="game">
+              <span class="game-name" data-mode="feelings">Feelings</span>
+              <button id="play-feelings" class="mode-card" type="button" data-mode="feelings" aria-label="How do they feel?">
+                <img id="mode-feelings-img" alt="" draggable="false" />
+              </button>
+            </div>
+            <div class="game">
+              <span class="game-name" data-mode="garden">Sound Garden</span>
+              <button id="play-garden" class="mode-card" type="button" data-mode="garden" aria-label="Sound garden: letters and their sounds">
+                <img id="mode-garden-img" alt="" draggable="false" />
+              </button>
+            </div>
+            <div class="game">
+              <span class="game-name" data-mode="hide">Hide and Seek</span>
+              <button id="play-hide" class="mode-card" type="button" data-mode="hide" aria-label="Hide and seek: where is Bunny?">
+                <img id="mode-hide-img" alt="" draggable="false" />
+              </button>
+            </div>
+          </div>
+          <button class="icon games-arrow next" type="button" aria-label="The next game">
+            <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg>
+          </button>
+          <div class="games-dots" aria-hidden="true"></div>
+        </div>
+        <img id="learn-friend-l" class="learn-friend l" alt="" draggable="false" />
+        <img id="learn-friend-r" class="learn-friend r" alt="" draggable="false" />
+      </div>
+    </section>
+
+    <section id="tidy" class="screen tidy" hidden>
+      <div id="tidy-place" class="place" aria-hidden="true"></div>
+      <header class="bar">
+        <button id="tidy-back" class="icon" type="button" aria-label="Back to the learning games">
+          <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg>
+        </button>
+        <div class="actions">
+          <span class="trace-stars" aria-label="Stars earned">
+            <svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8Z" /></svg>
+            <span id="tidy-star-count">0</span>
+          </span>
+          <button id="tidy-voice" class="icon speaker" type="button" aria-label="Voice" aria-pressed="true"></button>
+          <button id="tidy-clue" class="icon hand" type="button" aria-label="Show me how"></button>
+          <button id="tidy-undo" class="icon" type="button" aria-label="Undo" disabled>
+            <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
+          </button>
+        </div>
+      </header>
+      <main class="tidy-stage">
+        <div id="tidy-board" class="tidy-board" role="group" aria-label="Put every toy in its box"></div>
+      </main>
+    </section>
+
+    <section id="count" class="screen count" hidden>
+      <div id="count-place" class="place" aria-hidden="true"></div>
+      <header class="bar">
+        <button id="count-home" class="icon" type="button" aria-label="Back to the learning games">
+          <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg>
+        </button>
+        <div id="count-steps" class="trace-cats" role="group" aria-label="Count, add or take away"></div>
+        <div class="actions">
+          <span class="trace-stars" aria-label="Stars earned">
+            <svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8Z" /></svg>
+            <span id="count-star-count">0</span>
+          </span>
+          <button id="count-voice" class="icon speaker" type="button" aria-label="Voice" aria-pressed="true"></button>
+          <button id="count-clue" class="icon hand" type="button" aria-label="Show me how"></button>
+          <button id="count-undo" class="icon" type="button" aria-label="Undo" disabled>
+            <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
+          </button>
+        </div>
+      </header>
+      <main class="count-stage">
+        <div id="count-board" class="count-board" aria-label="Tap the things to count them">
+          <canvas id="count-doll" class="ct-doll" aria-hidden="true"></canvas>
+          <div id="count-still" class="ct-still" aria-hidden="true"></div>
+        </div>
+      </main>
+    </section>
+
+    <section id="beat" class="screen beat" hidden>
+      <div id="beat-place" class="place" aria-hidden="true"></div>
+      <header class="bar">
+        <button id="beat-back" class="icon" type="button" aria-label="Back to the learning games">
+          <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg>
+        </button>
+        <div class="actions">
+          <span class="trace-stars" aria-label="Stars earned">
+            <svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8Z" /></svg>
+            <span id="beat-star-count">0</span>
+          </span>
+          <button id="beat-again" class="icon again" type="button" aria-label="Play it again">
+            <svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.7-6.2M20.5 3v4.5H16" /><path class="fill" d="M10 8.7v6.6l5.4-3.3Z" /></svg>
+          </button>
+          <button id="beat-voice" class="icon speaker" type="button" aria-label="Voice" aria-pressed="true"></button>
+          <button id="beat-clue" class="icon hand" type="button" aria-label="Show me how"></button>
+          <button id="beat-undo" class="icon" type="button" aria-label="Undo" disabled>
+            <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
+          </button>
+        </div>
+      </header>
+      <main class="beat-main">
+        <div id="beat-board" class="beat-board" role="group" aria-label="Which beat is missing?"></div>
+      </main>
+    </section>
+
+    <section id="feelings" class="screen feelings" hidden>
+      <div id="feelings-place" class="place" aria-hidden="true"></div>
+      <header class="bar">
+        <button id="feelings-back" class="icon" type="button" aria-label="Back to the learning games">
+          <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg>
+        </button>
+        <div class="actions">
+          <span class="trace-stars" aria-label="Stars earned">
+            <svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8Z" /></svg>
+            <span id="feelings-star-count">0</span>
+          </span>
+          <button id="feelings-voice" class="icon speaker" type="button" aria-label="Voice" aria-pressed="true"></button>
+          <button id="feelings-clue" class="icon hand" type="button" aria-label="Show me how"></button>
+          <button id="feelings-undo" class="icon" type="button" aria-label="Undo" disabled>
+            <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
+          </button>
+        </div>
+      </header>
+      <main class="feelings-stage">
+        <div id="feelings-board" class="feelings-board" role="group" aria-label="How does the friend feel?"></div>
+      </main>
+    </section>
+
+    <section id="garden" class="screen garden" hidden>
+      <div id="garden-place" class="place" aria-hidden="true"></div>
+      <header class="bar">
+        <button id="garden-back" class="icon" type="button" aria-label="Back to the learning games">
+          <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg>
+        </button>
+        <div class="actions">
+          <span class="trace-stars" aria-label="Stars earned">
+            <svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8Z" /></svg>
+            <span id="garden-star-count">0</span>
+          </span>
+          <button id="garden-voice" class="icon speaker" type="button" aria-label="Voice" aria-pressed="true"></button>
+          <button id="garden-clue" class="icon hand" type="button" aria-label="Show me how"></button>
+          <button id="garden-undo" class="icon" type="button" aria-label="Undo" disabled>
+            <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
+          </button>
+        </div>
+      </header>
+      <main class="garden-stage">
+        <div id="garden-board" class="garden-board" role="group" aria-label="Which picture belongs to the flower?"></div>
+      </main>
+    </section>
+
+    <section id="hide" class="screen hide" hidden>
+      <div id="hide-place" class="place" aria-hidden="true"></div>
+      <header class="bar">
+        <button id="hide-back" class="icon" type="button" aria-label="Back to the learning games">
+          <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg>
+        </button>
+        <div class="actions">
+          <span class="trace-stars" aria-label="Stars earned">
+            <svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8Z" /></svg>
+            <span id="hide-star-count">0</span>
+          </span>
+          <button id="hide-voice" class="icon speaker" type="button" aria-label="Voice" aria-pressed="true"></button>
+          <button id="hide-clue" class="icon hand" type="button" aria-label="Show me how"></button>
+          <button id="hide-undo" class="icon" type="button" aria-label="Undo" disabled>
+            <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
+          </button>
+        </div>
+      </header>
+      <main class="hide-stage">
+        <div id="hide-board" class="hide-board" role="group" aria-label="Where is Bunny?"></div>
+      </main>
+    </section>
+
+    <section id="match" class="screen match" hidden>
+      <div id="match-place" class="place" aria-hidden="true"></div>
+      <header class="bar">
+        <button id="match-home" class="icon" type="button" aria-label="Home">
+          <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5" /></svg>
+        </button>
+        <div id="match-cats" class="trace-cats match-cats" role="group" aria-label="What to match"></div>
+        <div class="actions">
+          <span class="trace-stars" aria-label="Stars earned">
+            <svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8Z" /></svg>
+            <span id="match-star-count">0</span>
+          </span>
+          <button id="match-new" class="icon" type="button" aria-label="New shapes">
+            <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" /></svg>
+          </button>
+        </div>
+      </header>
+      <main class="match-stage">
+        <div id="match-board" class="match-board" aria-label="Drag each shape onto its outline"></div>
+      </main>
+    </section>
+
+    <section id="trace" class="screen trace" hidden>
+      <div class="place" aria-hidden="true"></div>
+      <header class="bar">
+        <button id="trace-home" class="icon" type="button" aria-label="Home">
+          <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5" /></svg>
+        </button>
+        <div class="trace-cats" role="group" aria-label="What to trace">
+          <button class="cat" type="button" data-cat="upper" aria-label="Capital letters">ABC</button>
+          <button class="cat" type="button" data-cat="lower" aria-label="Small letters">abc</button>
+          <button class="cat" type="button" data-cat="numbers" aria-label="Numbers 1 to 100">123</button>
+        </div>
+        <div class="actions">
+          <span id="trace-combo" class="trace-combo" aria-label="In a row" hidden>
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="9.5" rx="6.5" ry="8" /><path d="M10.5 17.5h3L12 20ZM12 20c-1.5 1.5 1 2.5 0 3.5" /></svg>
+            <span id="trace-combo-count">0</span>
+          </span>
+          <span class="trace-stars" aria-label="Stars earned">
+            <svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8Z" /></svg>
+            <span id="trace-star-count">0</span>
+          </span>
+          <button id="trace-undo" class="icon" type="button" aria-label="Undo" hidden>
+            <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
+          </button>
+          <button id="trace-reset" class="icon" type="button" aria-label="Start this one again">
+            <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" /></svg>
+          </button>
+          <button id="trace-voice" class="icon speaker" type="button" aria-label="Voice" aria-pressed="true"></button>
+        </div>
+      </header>
+      <main class="trace-stage">
+        <button id="trace-prev" class="nav-arrow" type="button" aria-label="Previous">
+          <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg>
+        </button>
+        <div class="trace-paper"><canvas id="trace-canvas" aria-label="Tracing page"></canvas></div>
+        <button id="trace-next" class="nav-arrow" type="button" aria-label="Next">
+          <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg>
+        </button>
+      </main>
+      <nav id="trace-strip" class="trace-strip" aria-label="Choose a letter or number"></nav>
+    </section>
+
+    <section id="gallery" class="screen gallery" hidden>
+      <div id="gallery-place" class="place" aria-hidden="true"></div>
+      <header class="bar">
+        <button id="gallery-exit" class="icon" type="button" aria-label="Back to my picture">
+          <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg>
+        </button>
+      </header>
+      <main class="gallery-wall">
+        <div id="gallery-grid" class="gallery-grid" role="list" aria-label="My pictures"></div>
+        <div id="gallery-empty" class="gallery-empty" hidden>
+          <button id="gallery-start" class="gallery-start" type="button" aria-label="Color a picture">
+            <svg viewBox="0 0 200 220" aria-hidden="true">
+              <rect x="10" y="10" width="180" height="200" rx="18" fill="#fff" stroke="#e8b9c4" stroke-width="6" stroke-dasharray="14 12" />
+              <g transform="translate(100 112) rotate(35)">
+                <rect x="-16" y="-70" width="32" height="112" rx="7" fill="#ec5c48" />
+                <rect x="-16" y="-70" width="32" height="20" rx="6" fill="#b8402f" />
+                <path d="M-16 42 0 74 16 42Z" fill="#ffe0b2" />
+                <path d="M-6 62 0 74 6 62Z" fill="#ec5c48" />
+              </g>
+              <circle cx="152" cy="54" r="22" fill="#3cb862" />
+              <path d="M152 42v24M140 54h24" stroke="#fff" stroke-width="6" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <div id="gallery-view" class="dialog reveal" hidden>
+      <div class="reveal-card" role="dialog" aria-label="Your picture">
+        <div class="hung"><svg class="hang" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 60 100 9 194 60" /></svg><i class="nail"></i><img id="gallery-image" alt="Your picture" /></div>
+        <div class="gallery-actions">
+          <button id="gallery-back" class="round secondary" type="button" aria-label="Back to all pictures">
+            <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg>
+          </button>
+          <button id="gallery-edit" class="round" type="button" aria-label="Color more">
+            <svg viewBox="0 0 24 24"><path d="m14.5 5.5 4 4L8 20H4v-4Z" /><path d="m12.5 7.5 4 4" /></svg>
+          </button>
+          <button id="gallery-share" class="round" type="button" aria-label="Save to Photos" hidden>
+            <svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8" /></svg>
+          </button>
+          <a id="gallery-download" class="round button" aria-label="Download" hidden>
+            <svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M5 20h14" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div id="finished" class="dialog reveal party" hidden>
+      <div class="reveal-card" role="dialog" aria-label="Your picture">
+        <div class="hung"><svg class="hang" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 60 100 9 194 60" /></svg><i class="nail"></i><img id="finished-image" alt="Your colored picture" /></div>
+        <div class="gallery-actions">
+          <button id="finished-close" class="round secondary" type="button" aria-label="Keep coloring">
+            <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg>
+          </button>
+          <button id="finished-share" class="round go" type="button" aria-label="Save to Photos" hidden>
+            <svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8" /></svg>
+          </button>
+          <a id="finished-download" class="round button" href="#" aria-label="Download">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M5 20h14" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div id="install" class="dialog install" hidden>
+      <div class="dialog-card install-card" role="dialog" aria-modal="true" aria-labelledby="install-title">
+        <div class="install-head">
+          <img id="install-icon" class="install-icon" alt="" draggable="false" />
+          <div>
+            <h2 id="install-title"><span data-for="touch">Play full screen</span><span data-for="desktop">Play on a tablet or phone</span></h2>
+            <p class="install-lead" data-for="touch">Add Aria's World to your Home Screen. It opens like an app, full screen, and works offline.</p>
+            <p class="install-lead" data-for="desktop">Scan with the camera on an iPad, tablet or phone to play there.</p>
+          </div>
+        </div>
+
+        <p class="install-note" data-for="manual">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.5v.5" /></svg>
+          <span>Use your browser's own buttons for these steps (the arrow shows where). They can't be tapped here.</span>
+        </p>
+
+        <ol class="install-steps" data-for="ios">
+          <li data-for="inapp">
+            <span class="step-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2.3 4.7-4.7 2.3 2.3-4.7 4.7-2.3Z" /></svg></span>
+            <span>Open this page in <b>Safari</b></span>
+          </li>
+          <li>
+            <span class="step-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4" /><path d="M8 10H6v11h12V10h-2" /></svg></span>
+            <span>Tap <b>Share</b> in the browser's toolbar <small>(on newer iPhones and iPads, tap <b>•••</b> first)</small></span>
+          </li>
+          <li>
+            <span class="step-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M12 8.5v7M8.5 12h7" /></svg></span>
+            <span>Tap <b>Add to Home Screen</b> <small>(scroll down or tap <b>View More</b> if you don't see it)</small></span>
+          </li>
+          <li>
+            <span class="step-icon"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+            <span>Tap <b>Add</b>, then open <b>Aria's World</b> from the Home Screen</span>
+          </li>
+        </ol>
+
+        <ol class="install-steps" data-for="android">
+          <li>
+            <span class="step-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.2" /><circle cx="12" cy="12" r="1.2" /><circle cx="12" cy="18.5" r="1.2" /></svg></span>
+            <span>Open the browser menu <b>⋮</b> <small>(top right)</small></span>
+          </li>
+          <li>
+            <span class="step-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M12 8.5v7M8.5 12h7" /></svg></span>
+            <span>Tap <b>Add to Home screen</b> or <b>Install</b></span>
+          </li>
+        </ol>
+
+        <img id="install-qr" class="install-qr" data-for="desktop" alt="QR code that opens Aria's World" draggable="false" />
+
+        <div class="dialog-actions">
+          <button id="install-add" type="button" data-for="prompt">
+            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M12 8.5v7M8.5 12h7" /></svg>
+            Add to Home Screen
+          </button>
+          <button id="install-close" type="button" class="secondary">
+            <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z" /></svg>
+            Play in the browser
+          </button>
+        </div>
+        <p class="install-about">Aria's World is a free family project made for learning and play. It isn't commercial: nothing is sold here and there are no ads.</p>
+      </div>
+      <div class="install-pointer" data-for="manual" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" /></svg>
+        <span id="install-pointer-label"></span>
+      </div>
+    </div>
+
+  </body>
+</html>

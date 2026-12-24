@@ -1,0 +1,17 @@
+name: Check
+
+# Fails when source code, a source map or an unprotected build is put in this public repository.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  finished-game-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node check.mjs
